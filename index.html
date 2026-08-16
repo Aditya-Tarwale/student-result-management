@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🎓</div>
+            <div>
+                <h1>Student Result Management</h1>
+                <p>Enter student marks and generate result</p>
+            </div>
+        </header>
+
+        <main class="card">
+
+            <section>
+                <h2>Student Information</h2>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="course">Course</label>
+                        <input type="text" id="course" placeholder="e.g. BCA">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="semester">Semester</label>
+                        <select id="semester">
+                            <option value="">Select Semester</option>
+                            <option>Semester 1</option>
+                            <option>Semester 2</option>
+                            <option>Semester 3</option>
+                            <option>Semester 4</option>
+                            <option>Semester 5</option>
+                            <option>Semester 6</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Subject Marks</h2>
+
+                <div class="marks-grid">
+
+                    <div class="subject">
+                        <label>HTML</label>
+                        <input type="number" class="marks" min="0" max="100" placeholder="0 - 100">
+                    </div>
+
+                    <div class="subject">
+                        <label>CSS</label>
+                        <input type="number" class="marks" min="0" max="100" placeholder="0 - 100">
+                    </div>
+
+                    <div class="subject">
+                        <label>JavaScript</label>
+                        <input type="number" class="marks" min="0" max="100" placeholder="0 - 100">
+                    </div>
+
+                    <div class="subject">
+                        <label>Database</label>
+                        <input type="number" class="marks" min="0" max="100" placeholder="0 - 100">
+                    </div>
+
+                    <div class="subject">
+                        <label>Computer Network</label>
+                        <input type="number" class="marks" min="0" max="100" placeholder="0 - 100">
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="buttons">
+                <button class="generate-btn" onclick="generateResult()">
+                    Generate Result
+                </button>
+
+                <button class="reset-btn" onclick="resetForm()">
+                    Reset
+                </button>
+            </div>
+
+            <div id="message"></div>
+
+            <section id="resultSection" class="result-section">
+
+                <div class="result-header">
+                    <div>
+                        <h2>Student Result</h2>
+                        <p id="resultDate"></p>
+                    </div>
+
+                    <div id="statusBadge" class="status-badge">
+                        PASS
+                    </div>
+                </div>
+
+                <div class="student-summary">
+                    <div>
+                        <span>Student Name</span>
+                        <strong id="resultName">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Roll Number</span>
+                        <strong id="resultRoll">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Course</span>
+                        <strong id="resultCourse">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Semester</span>
+                        <strong id="resultSemester">-</strong>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Maximum</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="result-summary">
+
+                    <div class="summary-box">
+                        <span>Total Marks</span>
+                        <strong id="totalMarks">0 / 500</strong>
+                    </div>
+
+                    <div class="summary-box">
+                        <span>Percentage</span>
+                        <strong id="percentage">0%</strong>
+                    </div>
+
+                    <div class="summary-box">
+                        <span>Grade</span>
+                        <strong id="grade">-</strong>
+                    </div>
+
+                    <div class="summary-box">
+                        <span>Result</span>
+                        <strong id="finalResult">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="remark">
+                    <strong>Remark:</strong>
+                    <span id="remarkText">-</span>
+                </div>
+
+                <button class="print-btn" onclick="window.print()">
+                    🖨️ Print Result
+                </button>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Student Result Management System | HTML • CSS • JavaScript</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
